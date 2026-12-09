@@ -9,32 +9,39 @@
   <script defer src="script.js"></script>
   <style>
     .agreement-hero {
-      min-height: 56vh;
+      min-height: 14vh;
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 140px 32px 60px;
+      padding: 96px 32px 16px;
+    }
+
+    .agreement-hero h1 {
+      font-size: clamp(3.6rem, 7vw, 5rem);
+      line-height: 0.95;
+      margin: 0;
+      text-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
     }
 
     .agreement-shell {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 0 32px 100px;
+      padding: 0 32px 36px;
     }
 
     .agreement-article {
       background: rgba(9, 17, 15, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 32px;
-      padding: clamp(28px, 4vw, 52px);
+      padding: clamp(18px, 2vw, 28px);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(12px);
     }
 
     .agreement-article h2 {
-      font-size: clamp(1.45rem, 2vw, 2rem);
-      margin-top: 2.2rem;
-      margin-bottom: 0.9rem;
+      font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+      margin-top: 0.8rem;
+      margin-bottom: 0.35rem;
       color: #ccecc0;
     }
 
@@ -42,18 +49,50 @@
       margin-top: 0;
     }
 
+    .agreement-section {
+      display: block;
+    }
+
+    .agreement-section summary {
+      list-style: none;
+      cursor: pointer;
+      display: block;
+    }
+
+    .agreement-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .agreement-section summary::after {
+      content: "\25B6";
+      display: inline-block;
+      margin-left: 0.55rem;
+      color: #ccecc0;
+      font-size: 0.75em;
+      transition: transform 0.18s ease;
+      transform: rotate(180deg);
+    }
+
+    .agreement-section[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    .agreement-section summary h2 {
+      display: inline;
+    }
+
     .agreement-article p,
     .agreement-article li {
       color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 0.9rem;
-      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
     }
 
     .agreement-article ul {
-      margin: 0.75rem 0 1.1rem 1.5rem;
+      margin: 0.25rem 0 0.4rem 1.5rem;
       padding-left: 0.5rem;
       display: grid;
-      gap: 0.55rem;
+      gap: 0.15rem;
     }
 
     .agreement-article strong {
@@ -64,21 +103,31 @@
       background: rgba(127, 207, 105, 0.08);
       border: 1px solid rgba(127, 207, 105, 0.25);
       border-radius: 18px;
-      padding: 1rem 1.2rem;
-      margin: 1.2rem 0;
+      padding: 0.45rem 0.8rem;
+      margin: 0.45rem 0;
     }
 
     .agreement-cta {
-      margin-top: 2rem;
+      margin-top: 0.7rem;
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
     }
 
     @media (max-width: 720px) {
+      .agreement-hero {
+        min-height: 12vh;
+        padding: 88px 18px 12px;
+      }
+
       .agreement-shell {
         padding-left: 18px;
         padding-right: 18px;
+        padding-bottom: 24px;
+      }
+
+      .agreement-article {
+        padding: 16px;
       }
     }
   </style>
@@ -97,73 +146,91 @@
       </nav>
     </div>
   </header>
-
+  
   <main>
-    <section class="agreement-hero hero">
-      <div class="hero-content">
-        <h1>Next Step Partnership Agreement</h1>
-      </div>
+    <section class="agreement-hero" aria-labelledby="agreement-title">
+      <h1 id="agreement-title">Partnership Agreement</h1>
     </section>
 
     <section class="agreement-shell">
       <article class="agreement-article">
-        <h2>What is the goal of this partnership?</h2>
-        <p>Mutual growth. We will provide a visible advertisement to your community, as we at Next Step confirm it is safe. In return, we expect the same from you. Besides that, we're open to deeper communication, which includes sharing info on moderation cases, warning about known threats, and sharing tips and tricks.</p>
+        <details class="agreement-section">
+          <summary><h2>What is the goal of this partnership?</h2></summary>
+          <p>Our goal is mutual growth through advertising and confirming each other's communities as safe places to join.</p>
+          <p>We also welcome closer cooperation, such as sharing moderation information, warning about known threats, and exchanging advice and resources.</p>
+        </details>
 
-        <h2>What is this partnership agreement and why do we need it?</h2>
-        <p>We at Next Step are very careful about where we send our members. That is why we have made a partnership agreement. This agreement is nothing more than an acknowledgement that you understand that we expect your server to be a decent server, that we will check that occasionally, and that we will stop the partnership once the terms of this full agreement have been surpassed.</p>
+        <details class="agreement-section">
+          <summary><h2>Why do we need a partnership agreement?</h2></summary>
+        <p>We are careful about which communities we recommend to our members.</p>
+        <p>This agreement ensures that partnered communities meet our minimum standards.</p>
+          <p>We may occasionally review compliance and terminate the partnership if these requirements are violated.</p>
+        </details>
 
-        <h2>What does Next Step provide?</h2>
+        <details class="agreement-section" open>
+          <summary><h2>What does Next Step provide?</h2></summary>
         <ul>
-          <li>An easy-to-find, visible advertisement to your community, together with our confirmation that it is safe.</li>
-          <li>A direct channel to the staff team for all Next Step partnered communities.</li>
-          <li>Access to our case logs, which include every punishment ever made on Next Step, with evidence, all sorted nicely (which we expect to stay private. Information leaks will be treated as a violation of this agreement), for one member called a partnership representative. (The partnered community chooses their representative.)</li>
-        </ul>
-
-        <h2>What do we expect from your community?</h2>
-        <ul>
-          <li>An advertisement that is easy to find and visible (either by being a post in a forum or a dedicated channel for Next Step). The advertisement cannot be buried under text or other things.</li>
-          <li>Partner communities must include and enforce at minimum the following rules:
+          <li>A visible advertisement for your community, alongside our confirmation that it is safe.</li>
+          <li>One or two partnership representatives from your community receive access to:
             <ul>
-              <li>You must follow the laws that apply to you.</li>
-              <li>You must follow Discord's official <a href="https://discord.com/guidelines">Community Guidelines</a> and <a href="https://discord.com/terms">Terms of Service</a>.</li>
-              <li>NSFW content is <strong>strictly forbidden</strong>.
-                <ul>
-                  <li><strong>Note:</strong> This includes everything within the community.</li>
-                </ul>
-              </li>
-              <li>Respect others.</li>
-              <li>No role abuse.</li>
-              <li>Encouraging, glorifying, or <strong>normalizing</strong> harmful behavior is strictly forbidden.</li>
-              <li>No harassment, hate, or drama.
-                <ul>
-                  <li>Venting and expressing frustration can be allowed, provided they do not target, harass, or encourage hatred toward specific people.</li>
-                </ul>
-              </li>
+              <li>A direct communication channel with our staff.</li>
+              <li>Our moderation case logs, including punishments, reasons, and evidence.</li>
             </ul>
           </li>
-          <li>Decent logging. All moderation actions must be recorded in logs, at least containing (but not limited to):
-            <ul>
-              <li>The member involved and the reason for the action.</li>
-              <li>The action taken and its duration.</li>
-              <li>Relevant evidence or context.</li>
-              <li>The moderator responsible.</li>
-            </ul>
-          </li>
-          <li>Access to the community for at least one of our community representatives to check the validation of this agreement.</li>
         </ul>
-        <p>We believe this to be the minimum requirements for an appropriate community. Partnered communities may also share their case logs or adopt additional rules from Next Step (which we only encourage) <strong>but are not required to do so</strong>.</p>
+        <p class="agreement-note"><strong>Confidentiality:</strong> Case information must remain private. Leaking it is a serious violation of this agreement.</p>
+        </details>
 
-        <h2>What is a Community Representative?</h2>
-        <p>A community representative is someone who can talk on behalf of their community. This will, for example, be regarding contact about the status of the partnership. Depending on the desired bond strength of the partnered communities, the community representative can also be notified of staff cases with mutual members or tips and tricks for communities. Next Step will assign at least one of its staff as a representative, and the partnered community can assign one of their own, who will receive the partnership representative role.</p>
+        <details class="agreement-section" open>
+          <summary><h2>Minimum Community Standards</h2></summary>
+        <p>Partnered communities must provide:</p>
+        <ul>
+          <li>Access for at least one Next Step representative to verify compliance.</li>
+          <li>A visible advertisement for Next Step, either in a forum post or a dedicated channel. It must not be buried under other content.</li>
+        </ul>
 
-        <h2>Changes, Exemptions, and Violations</h2>
-        <p>Next Step may propose changes to this agreement when necessary to maintain appropriate safety standards. Material changes require both parties' agreement. If they cannot agree, either party can end the partnership.</p>
-        <p>An exemption must be explicitly approved by both communities. Exemptions apply only to the specific requirement approved.</p>
-        <p>Accidental or minor breaches will most likely result in a friendly reminder. But knowingly violating this agreement without notifying the Next Step Representative may result in the immediate termination of this partnership and possibly the removal of any members connected to the staff of the ex-partnered community.</p>
+        <p>Your community must enforce the following rules:</p>
+        <ul>
+          <li>Follow applicable laws, <a href="https://discord.com/guidelines" target="_blank" rel="noopener noreferrer">Discord's Community Guidelines</a>, and <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</li>
+          <li>Strictly prohibit NSFW content.</li>
+          <li>Treat everyone with respect, including non-staff members.</li>
+          <li>Prohibit authority abuse.</li>
+          <li>Prohibit encouraging, glorifying, or normalizing harmful behaviour.</li>
+          <li>Prohibit harassment, hate, and targeted drama. Venting may be allowed provided it does not target or harass others.</li>
+        </ul>
+
+        <p>All moderation actions must be logged with:</p>
+        <ul>
+          <li>The punished member.</li>
+          <li>The reason for the punishment.</li>
+          <li>The action taken and its duration.</li>
+          <li>Relevant evidence or context.</li>
+          <li>The responsible moderator.</li>
+        </ul>
+
+        <p class="agreement-note"><strong>Note:</strong> Next Step does not require access to your log channels. However, we may request relevant records when investigating reports, such as claims of unfair punishment involving Next Step members.</p>
+
+        <p>Partnered communities are welcome, but not required, to share case logs, adopt additional Next Step rules, or establish closer cooperation.</p>
+        </details>
+
+        <details class="agreement-section">
+          <summary><h2>What is a Community Representative?</h2></summary>
+        <p>A community representative acts as their community's point of contact for partnership-related matters.</p>
+        <p>Depending on the level of cooperation, representatives may also exchange information about mutual members, moderation cases, and community management.</p>
+        <p>Next Step will assign at least one staff representative. The partnered community may assign one or two representatives of its own.</p>
+        </details>
+
+        <details class="agreement-section" open>
+          <summary><h2>Changes, Exemptions, and Violations</h2></summary>
+        <p>Changes to this agreement will be communicated to partnered communities.</p>
+        <p>Exemptions require explicit approval from both parties and apply only to the specific requirement agreed upon.</p>
+        <p>Minor or accidental violations will generally receive a friendly reminder. However, knowingly violating this agreement without notifying the Next Step representative may result in immediate partnership termination and, if necessary, removal of members associated with the former partner's staff team.</p>
+        </details>
 
         <h2>Acceptance</h2>
-        <p>By accepting this partnership, both parties confirm that they have read, understood, and agreed to this agreement. The partnership remains conditional on continued compliance.</p>
+        <p>By accepting this partnership, both parties confirm that they have read, understood, and agreed to these terms.</p>
+        <p>The partnership remains conditional on continued compliance.</p>
+
         <div class="agreement-cta">
           <a class="btn primary" href="index.html">Return home</a>
         </div>
