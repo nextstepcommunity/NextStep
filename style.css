@@ -592,11 +592,16 @@ a[href*="findahelpline.com"]:hover {
    404 PAGE
 ========================= */
 
+/* =========================
+   404 PAGE
+========================= */
+
 .error-page {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
     min-height: 100vh;
+    min-height: 100dvh;
+
     background:
         radial-gradient(circle at 50% 25%, rgba(127, 207, 105, 0.14), transparent 30%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.62)),
@@ -612,7 +617,7 @@ a[href*="findahelpline.com"]:hover {
     display: grid;
     place-items: center;
     min-height: 0;
-    padding: 100px 24px 24px;
+    padding: 120px 24px 48px;
 }
 
 .error-content {
@@ -660,6 +665,7 @@ a[href*="findahelpline.com"]:hover {
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
 }
+
 
 /* =========================
    SCROLLBAR
