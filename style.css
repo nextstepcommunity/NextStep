@@ -480,6 +480,28 @@ a[href*="findahelpline.com"]:hover {
     border-color:var(--accent);
 }
 
+
+/* =========================
+   RULES
+========================= */
+
+.rules-box ul {
+    list-style-position: inside;
+    padding-left: 20px;
+    margin-left: 0;
+    margin-top: 0;
+}
+
+.rules-box li {
+    margin-bottom: 0;
+    color: rgba(255,255,255,0.92);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+
 .site-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 40px 32px 24px;
@@ -565,40 +587,6 @@ a[href*="findahelpline.com"]:hover {
     }
 }
 
-
-/* =========================
-   RULES
-========================= */
-
-.rules-box ul {
-    list-style-position: inside;
-    padding-left: 20px;
-    margin-left: 0;
-    margin-top: 0;
-}
-
-.rules-box li {
-    margin-bottom: 0;
-    color: rgba(255,255,255,0.92);
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    padding: 30px;
-    text-align: center;
-
-    background: rgba(0,0,0,0.22);
-
-    border-top:
-        1px solid rgba(255,255,255,0.05);
-}
-
-footer p {
-    opacity: 0.7;
-}
 
 /* =========================
    404 PAGE
