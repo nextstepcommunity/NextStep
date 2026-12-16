@@ -241,14 +241,16 @@ main {
 }
 
 .cards,
-.community-grid {
+.community-grid,
+.server-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 28px;
     margin-top: 40px;
 }
 
-.card {
+.card,
+.server-card {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 28px;
@@ -256,6 +258,44 @@ main {
     box-shadow: 0 24px 40px rgba(0, 0, 0, 0.14);
     transition: 0.35s ease;
     backdrop-filter: blur(10px);
+}
+
+.server-card {
+    text-align: center;
+}
+
+.server-card:hover,
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.server-card h2,
+.card h2 {
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+    color: #68b36f;
+}
+
+.server-card p,
+.card p {
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.75;
+    opacity: 0.9;
+}
+
+.server-card .btn {
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .server-card {
+        padding: 24px;
+    }
+
+    .server-card h2 {
+        font-size: 1.5rem;
+    }
 }
 
 .card:hover {
@@ -442,14 +482,87 @@ a[href*="findahelpline.com"]:hover {
 
 .site-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 28px 32px;
-    text-align: center;
+    padding: 40px 32px 24px;
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.95rem;
+    background: rgba(8, 13, 12, 0.45);
+    backdrop-filter: blur(18px);
 }
 
-.site-footer a {
+.footer-inner,
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 32px;
+    padding-bottom: 32px;
+}
+
+.footer-brand {
+    color: var(--text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.footer-link-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.footer-link-group h2 {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.footer-link-group a,
+.footer-bottom a {
     color: var(--accent);
+}
+
+.footer-link-group a:hover,
+.footer-bottom a:hover {
+    color: #b7eea8;
+}
+
+.footer-link-group a:focus-visible,
+.footer-bottom a:focus-visible,
+.footer-brand:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        padding: 32px 20px 20px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
 }
 
 
